@@ -2,7 +2,7 @@
 title: "Dog Boarding in Mission / Maple Ridge (Stave Falls)"
 description: "Dog boarding for Mission and Maple Ridge on 10 acres at Stave Falls. A tailored boarding program with comfort, fun and peace of mind."
 h1: "Dog Boarding in Mission / Maple Ridge"
-lead: "On 10 acres at Stave Falls, at the north end of the Maple Ridge / Mission border."
+lead: "On 10 acres at Stave Falls, on the Maple Ridge / Mission border."
 template: "care-location"
 service: "boarding"
 location: "stavefalls"
