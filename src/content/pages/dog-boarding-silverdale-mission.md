@@ -2,7 +2,7 @@
 title: "Dog Boarding in Silverdale (Maple Ridge / Mission)"
 description: "Dog boarding at the Silverdale Doggy Vacation Lodge on the Maple Ridge / Mission border. Your dog will be cared for and have lots of fun on our 5-acre property."
 h1: "Dog Boarding in Silverdale"
-lead: "At the Silverdale Doggy Vacation Lodge, at the south end of the Maple Ridge / Mission border."
+lead: "At the Silverdale Doggy Vacation Lodge, on the Maple Ridge / Mission border."
 template: "care-location"
 service: "boarding"
 location: "silverdale"

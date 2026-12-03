@@ -2,7 +2,7 @@
 title: "Dog Daycare in Silverdale (Maple Ridge / Mission)"
 description: "Silverdale dog daycare on the Maple Ridge / Mission border: a safe, stimulating space to play, socialize and relax, with a covered arena and water park. Daycare bus available."
 h1: "Dog Daycare in Silverdale"
-lead: "At the Silverdale Doggy Vacation Lodge, at the south end of the Maple Ridge / Mission border."
+lead: "At the Silverdale Doggy Vacation Lodge, on the Maple Ridge / Mission border."
 template: "care-location"
 service: "daycare"
 location: "silverdale"

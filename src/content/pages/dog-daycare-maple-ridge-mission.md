@@ -2,7 +2,7 @@
 title: "Dog Daycare in Maple Ridge / Mission (Stave Falls)"
 description: "Reliable dog daycare for Mission and Maple Ridge on 10 acres at Stave Falls. A safe, engaging place for your pup to play, socialize and relax. Daycare bus available."
 h1: "Dog Daycare in Maple Ridge / Mission"
-lead: "On 10 acres at Stave Falls, at the north end of the Maple Ridge / Mission border."
+lead: "On 10 acres at Stave Falls, on the Maple Ridge / Mission border."
 template: "care-location"
 service: "daycare"
 location: "stavefalls"
