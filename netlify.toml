@@ -4,9 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Keep search engines out while the site is tested on obuk9.com.
-  # At cut-over to obedienceunleashed.com, change this to "false" (or set it in Netlify > Environment variables).
-  NOINDEX = "true"
+  # Live on obedienceunleashed.com: search engines welcome, Google Tag Manager on.
+  # Set to "true" to hide the site from Google again (noindex + robots Disallow, GTM off).
+  NOINDEX = "false"
 
 [[headers]]
   for = "/admin/*"

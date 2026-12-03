@@ -42,7 +42,8 @@ export const VALIDATORS = validatorsData.validators;
 export const WALKS = walksData;
 export const SCHEDULE_NOTE = scheduleData.note;
 
-export const NOINDEX = (import.meta.env.NOINDEX ?? process.env.NOINDEX ?? "true") !== "false";
+// Vite may hand the variable over as a boolean, so compare as text.
+export const NOINDEX = String(import.meta.env.NOINDEX ?? process.env.NOINDEX ?? "true").trim().toLowerCase() !== "false";
 export const PHONE_HREF = "tel:" + SITE.phone.replace(/[^0-9+]/g, "");
 
 export const money = (n: number) =>

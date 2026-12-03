@@ -10,8 +10,8 @@ backend:
     uploadMedia: "Upload “{{path}}” (site editor)"
     deleteMedia: "Delete “{{path}}” (site editor)"
 
-site_url: https://obuk9.com
-display_url: https://obuk9.com
+site_url: https://obedienceunleashed.com
+display_url: https://obedienceunleashed.com
 logo:
   src: /img/logo.png
 media_folder: public/img/uploads

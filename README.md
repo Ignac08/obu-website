@@ -1,11 +1,11 @@
 # Obedience Unleashed website
 
 The new obedienceunleashed.com, built with [Astro](https://astro.build) in the "Sunshine" design.
-It is tested on **obuk9.com** (hidden from search engines) before replacing the WordPress site.
+It is live on **obedienceunleashed.com**; the old test domain obuk9.com redirects there.
 
 ## Editing content (Marie / office)
 
-Go to **/admin** on the site (e.g. https://obuk9.com/admin) and sign in with GitHub.
+Go to **/admin** on the site (https://obedienceunleashed.com/admin) and sign in with GitHub.
 
 | Section in the editor | What it changes |
 |---|---|
