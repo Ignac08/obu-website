@@ -1,0 +1,15 @@
+---
+// The Book / Log in pop-up: every Book button on the site opens it (owner, 2026-12-06: "make it as easy as
+// possible for clients"). Without JavaScript the buttons go to /locations/#book, which lists the same choices.
+import BookChoices from "./BookChoices.astro";
+---
+<dialog class="book-sheet" id="bookSheet" aria-labelledby="bookSheetTitle">
+  <div class="bs-in">
+    <div class="bs-head">
+      <h2 id="bookSheetTitle">Book or log in</h2>
+      <button class="bs-close" type="button" data-book-close aria-label="Close">×</button>
+    </div>
+    <p class="bs-lead">Pick your location to book or to log in to your account.</p>
+    <BookChoices />
+  </div>
+</dialog>

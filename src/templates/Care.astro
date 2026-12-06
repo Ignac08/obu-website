@@ -19,7 +19,7 @@ const otherPage = L ? (daycare ? L.boardingPage : L.daycarePage) : "";
 ---
 <PageHead crumbs={L ? [[label, daycare ? "/dog-daycare/" : "/dog-boarding/"], [d.town || L.name]] : [[label]]} eyebrow={L ? `${label} · ${L.area}` : `Dog ${label.toLowerCase()}`} title={d.h1} lead={d.lead}>
   <div class="row">
-    {L ? <a class="btn primary" href={L.bookingUrl} rel="noopener">Book {label.toLowerCase()} at {L.name}</a> : <a class="btn primary" href="/locations/">Book {label.toLowerCase()}</a>}
+    {L ? <a class="btn primary" href={L.bookingUrl} rel="noopener">Book {label.toLowerCase()} at {L.name}</a> : <a class="btn primary" href="/locations/#book" data-book>Book {label.toLowerCase()}</a>}
     <a class="btn ghost" href="#lead">Ask a question</a>
   </div>
   <Pic slot="side" src={img} alt={alt} eager />
