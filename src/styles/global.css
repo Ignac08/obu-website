@@ -329,6 +329,8 @@ nav.main a[aria-current="page"]{background:var(--bg2)}
 /* Book / Log in (owner, 2026-12-06): a button at the top on every screen, and a location chooser pop-up
    (a sheet from the bottom on phones) that goes straight to each location's booking and log-in page. */
 @media (max-width:520px){.hcta .hbook{display:inline-flex;min-height:40px;padding:8px 14px;font-size:14px}}
+/* Up to 640 px the header holds the logo, Book / Log in and the menu; Get started is the phone bar's Ask us there. */
+@media (max-width:640px){.hcta .btn.primary{display:none}}
 .book-sheet{border:0;padding:0;border-radius:24px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.25)}
 .book-sheet::backdrop{background:rgba(20,30,24,.55)}
 .book-sheet .bs-in{display:grid;gap:14px;padding:22px 20px 20px}
@@ -353,3 +355,8 @@ nav.main a[aria-current="page"]{background:var(--bg2)}
 @media (min-width:1021px){nav.main{gap:0}nav.main a{padding:8px 5px}.hcta{gap:8px}.hcta .phone{display:none}.hcta .btn{min-height:44px;padding:9px 16px;font-size:15px}}
 @media (min-width:1021px) and (max-width:1200px){.hcta .btn{padding:8px 14px;font-size:14px}}
 @media (min-width:1021px) and (max-width:1139px){.hcta .btn.primary{display:none}}
+/* Phones: the logo, Book / Log in and the menu share the top line in light and dark mode. The dark logo sits on a
+   white pill, and until now it kept its 52 px height on phones (the 46 px rule above lost to the dark rule). */
+@media (max-width:520px){html:root .logo .lg.lg-d{height:46px}}
+@media (max-width:389px){.hbar{gap:12px}html:root .logo .lg.lg-d{height:40px}.hcta .hbook{padding:8px 12px}}
+@media (max-width:340px){.hbar{gap:10px}.hcta{gap:6px}html:root .logo .lg.lg-d{height:34px}.hcta .hbook{padding:8px 10px;font-size:13px}.menu-btn{min-width:40px;min-height:40px}}
