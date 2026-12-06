@@ -23,7 +23,9 @@ const links = [
 ];
 ---
 <PageHead crumbs={[["Locations", "/locations/"], [L.name]]} eyebrow={`${L.area} · ${L.areaNote}`} title={`${L.name} dog training, daycare &amp; boarding`} lead={L.blurb}>
+  <div class="row"><a class="btn primary" href={L.bookingUrl} rel="noopener" data-book-loc={L.key}>Book or log in at {L.name}</a></div>
   <div class="row">{L.offers.map((o) => <span class="chip">{o}</span>)}</div>
+  <span hidden data-book-here={L.bookingUrl}></span>
   <Pic slot="side" src={`/img/loc-${L.key}.jpg`} alt={`The ${L.name} property`} eager />
 </PageHead>
 <section class="band"><div class="wrap side">

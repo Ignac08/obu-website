@@ -2,6 +2,7 @@
 import PageHead from "../components/PageHead.astro";
 import Pic from "../components/Pic.astro";
 import LocCard from "../components/LocCard.astro";
+import BookChoices from "../components/BookChoices.astro";
 import LeadForm from "../components/LeadForm.astro";
 import { LOCATIONS } from "../lib/site";
 const { entry } = Astro.props;
@@ -11,6 +12,7 @@ const d = entry.data;
   <Pic slot="side" src="/img/locations.jpg" alt="Five dogs lined up on a bridge at one of our properties" eager />
 </PageHead>
 <section class="band"><div class="wrap stack" style="gap:28px">
+  <div class="book-block" id="book"><h2>Book or log in</h2><p class="lead">Pick your location to book or to log in to your account.</p><BookChoices /></div>
   <div class="note-card"><b>Maple Ridge or Mission?</b> Both our Stave Falls and Silverdale locations sit on the Maple Ridge / Mission border. Group classes for both run at Silverdale.</div>
   <div class="grid g5">{LOCATIONS.map((l) => <LocCard l={l} />)}</div>
 </div></section>
