@@ -1,0 +1,17 @@
+---
+// The five locations' booking pages, where clients book or log in (owner, 2026-12-06: clients couldn't find
+// how to log in; each location has its own booking account). Used in the Book / Log in pop-up and on Locations.
+import { LOCATIONS, SITE, PHONE_HREF } from "../lib/site";
+---
+<ul class="book-choices" role="list">
+  {LOCATIONS.map((l) => (
+    <li>
+      <a class="book-choice" href={l.bookingUrl} rel="noopener" data-book-loc={l.key} style={`--loc:${l.color}`}>
+        <span class="bc-name">{l.name}</span>
+        <span class="bc-area">{l.area}</span>
+        <span class="bc-go" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<p class="muted book-note">Each location has its own booking account: log in at the one your dog goes to. Not sure? Call <a href={PHONE_HREF}>{SITE.phone}</a>.</p>

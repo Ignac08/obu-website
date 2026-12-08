@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import BookSheet from "../components/BookSheet.astro";
 import { SITE, NOINDEX, LOCATIONS, addressLine } from "../lib/site";
 
 const { title, description, section = "", noindex = false, image = "/img/hero.jpg", schema = [], ogType = "website", fullTitle = false } = Astro.props;
@@ -67,7 +68,30 @@ const ld = [org, ...schema];
   <Header section={section} />
   <main id="main"><slot /></main>
   <Footer />
+  <BookSheet />
   <script>
+    // Book / Log in (owner, 2026-12-06): every Book button opens the location chooser. On a location's own
+    // page it goes straight to that location's booking page. Without the pop-up, the link's /locations/#book works.
+    const sheet = document.getElementById("bookSheet") as HTMLDialogElement | null;
+    const here = document.querySelector<HTMLElement>("[data-book-here]")?.dataset.bookHere;
+    document.querySelectorAll<HTMLAnchorElement>("a[data-book]").forEach((a) => {
+      if (here) {
+        a.href = here;
+        a.rel = "noopener";
+        return;
+      }
+      a.addEventListener("click", (e) => {
+        if (!sheet || typeof sheet.showModal !== "function") return;
+        e.preventDefault();
+        sheet.showModal();
+      });
+    });
+    sheet?.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+    sheet?.querySelector("[data-book-close]")?.addEventListener("click", () => sheet.close());
+    document.querySelectorAll<HTMLAnchorElement>("a[data-book-loc]").forEach((a) => {
+      a.addEventListener("click", () => (window as any).dataLayer?.push({ event: "book_click", location: a.dataset.bookLoc }));
+    });
+
     const btn = document.getElementById("menuBtn");
     const nav = document.getElementById("nav");
     btn?.addEventListener("click", () => {
@@ -88,7 +112,7 @@ const ld = [org, ...schema];
           msg.classList.add("err");
           return;
         }
-        const interest = (f.elements.namedItem("interest") as HTMLSelectElement).value;
+        const interest = Array.from(f.querySelectorAll<HTMLInputElement>('input[name="interest[]"]:checked')).map((c) => c.value).join(", ");
         const loc = (f.elements.namedItem("location") as HTMLSelectElement).value;
         (f.elements.namedItem("subject") as HTMLInputElement).value =
           `Website enquiry: ${name}${interest ? " · " + interest : ""}${loc ? " · " + loc : ""}`;
@@ -103,7 +127,7 @@ const ld = [org, ...schema];
           (window as any).dataLayer?.push({ event: "lead_form_submit", interest, location: loc });
         } catch {
           btn.disabled = false;
-          btn.textContent = "Send to our team";
+          btn.textContent = "Send to our office";
           msg.textContent = "Sorry, that didn't send. Please call us or try again.";
           msg.classList.add("err");
         }
@@ -125,9 +149,11 @@ const ld = [org, ...schema];
       if (!pf) return;
       const f = document.querySelector<HTMLFormElement>("form.lead-form");
       if (!f) return;
-      const s = f.elements.namedItem("interest") as HTMLSelectElement;
       const l = f.elements.namedItem("location") as HTMLSelectElement;
-      if (pf.dataset.prefill) s.value = pf.dataset.prefill;
+      const want = pf.dataset.prefill ?? "";
+      const box = ["Daycare", "Boarding", "Board and Train"].includes(want) ? want : want ? "Training" : "";
+      f.querySelectorAll<HTMLInputElement>('input[name="interest[]"]').forEach((c) => { if (c.value === box) c.checked = true; });
+      (f.elements.namedItem("topic") as HTMLInputElement).value = want;
       if (pf.dataset.loc) l.value = pf.dataset.loc;
     });
   </script>

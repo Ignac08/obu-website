@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { NOINDEX } from "../lib/site";
 
-// While testing on obuk9.com (NOINDEX=true) search engines are told to stay out.
+// NOINDEX=true (netlify.toml) tells search engines to stay out; false = live on obedienceunleashed.com.
 export const GET: APIRoute = () =>
   new Response(
     NOINDEX

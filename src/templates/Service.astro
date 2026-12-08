@@ -27,7 +27,7 @@ const signUpHref = portalClasses ? (rows.some((r) => !r.tba && !r.running) ? "#s
 <PageHead crumbs={L ? [["Training", "/training/"], [S.name, S.page], [d.town || L.name]] : [["Training", "/training/"], [S.name]]} eyebrow={L ? `${S.tag} · ${d.town || L.name}` : S.tag} title={d.h1} lead={d.lead || S.intro}>
   <div class="row">
     {L ? <a class="btn primary" href={signUpHref} rel="noopener">{portalClasses ? `Sign up at ${L.name}` : `Book at ${L.name}`}</a> : <a class="btn primary" href="#lead">Ask about {S.name}</a>}
-    {L ? <a class="btn ghost" href="#lead">Ask a question</a> : <a class="btn ghost" href="/locations/">Book online</a>}
+    {L ? <a class="btn ghost" href="#lead">Ask a question</a> : <a class="btn ghost" href="/locations/#book" data-book>Book online</a>}
   </div>
   <Pic slot="side" src={S.image} alt={S.alt} eager />
 </PageHead>
