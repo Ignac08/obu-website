@@ -47,7 +47,18 @@ export const business = (l: Loc) => ({
   address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.city, addressRegion: l.region, postalCode: l.postal || undefined, addressCountry: l.country },
   areaServed: l.area.split(" / ").map((n) => ({ "@type": "City", name: n })),
   description: l.blurb,
+  hasMap: l.placeId ? `https://www.google.com/maps/place/?q=place_id:${l.placeId}` : undefined,
 });
+
+// Towns each location's daycare and boarding serve (owner, 2026-10-26 and bus note): used in structured data so
+// search engines match "near me" searches from these towns. Stave Falls/Silverdale bus: Pitt Meadows, Maple Ridge, Mission.
+const CARE_AREAS: Record<string, string[]> = {
+  stavefalls: ["Maple Ridge", "Mission", "Pitt Meadows"],
+  silverdale: ["Maple Ridge", "Mission", "Pitt Meadows"],
+  chilliwack: ["Chilliwack"],
+  kamloops: ["Kamloops"],
+  cochrane: ["Cochrane", "Calgary"],
+};
 
 const crumbs = (items: [string, string][]) => ({
   "@context": "https://schema.org",
@@ -69,6 +80,17 @@ export function schemaFor(entry: any): any[] {
       provider: { "@id": `${BASE}/#org` }, description: d.description, url: BASE + path,
       areaServed: d.town ? { "@type": "City", name: d.town } : undefined,
       offers: locs.map((l) => ({ "@type": "Offer", price: classPrice(S.key, l.key), priceCurrency: "CAD", availableAtOrFrom: { "@id": `${BASE}/locations/${l.slug}/#business` } })),
+    });
+  }
+  if (d.template === "care-location" && d.location) {
+    const L = LOC[d.location];
+    const daycare = d.service === "daycare";
+    const p = L[daycare ? "daycare" : "boarding"];
+    out.push({
+      "@context": "https://schema.org", "@type": "Service", name: d.h1, serviceType: daycare ? "Dog daycare" : "Dog boarding",
+      provider: { "@id": `${BASE}/locations/${L.slug}/#business` }, description: d.description, url: BASE + path,
+      areaServed: (CARE_AREAS[L.key] ?? [L.city]).map((n) => ({ "@type": "City", name: n })),
+      offers: p?.one ? { "@type": "Offer", price: p.one, priceCurrency: "CAD", description: daycare ? `Per day, up to ${L.daycareHours} hours, 1 dog` : "Per night, 1 dog" } : undefined,
     });
   }
   if (d.template === "courses") {
