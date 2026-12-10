@@ -125,6 +125,9 @@ const ld = [org, ...schema];
           if (!r.ok) throw new Error(String(r.status));
           f.innerHTML = `<div class="ok" role="status">Thanks, ${name.replace(/[<>&"]/g, "")}! Your message is on its way to our office. We reply within one business day.</div>`;
           (window as any).dataLayer?.push({ event: "lead_form_submit", interest, location: loc });
+          // Go on to the thank-you page: Google Analytics counts a view of /thank-you/ as a lead
+          // (key event "generate_lead"), so every enquiry is measured.
+          setTimeout(() => location.assign("/thank-you/"), 1200);
         } catch {
           btn.disabled = false;
           btn.textContent = "Send to our office";
