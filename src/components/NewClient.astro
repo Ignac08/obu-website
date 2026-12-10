@@ -1,0 +1,24 @@
+---
+// Step-by-step start for first-time clients at one location (see NEW_CLIENT_PATH in site.ts).
+import { SITE, PHONE_HREF, signupUrl, type Location } from "../lib/site";
+const { L, need = "" } = Astro.props as { L: Location; need?: string };
+---
+<div class="newclient" id="new">
+  <p class="eyebrow">New to {L.name}?</p>
+  <h2>Your dog's first day in 3 easy steps</h2>
+  <ol class="nc-steps">
+    <li><b>Create your booking account.</b> It's free and takes a few minutes.</li>
+    <li><b>Add your dog's details</b> and their vaccine records (Rabies and DHPP).</li>
+    <li><b>Pick your first {need === "Boarding" ? "boarding dates" : "daycare day"}.</b> Questions on the way? Call or send us a message.</li>
+  </ol>
+  <div class="row">
+    <a class="btn primary" href={signupUrl(L)} rel="noopener" data-click="sign_up">Create my account</a>
+    <a class="btn ghost" href="#lead" data-click="first_day_request">Request a call back</a>
+  </div>
+  <p class="muted" style="font-size:14px">Prefer the phone? Call <a href={PHONE_HREF}>{SITE.phone}</a>, {SITE.phoneHours}. Already a client? <a href={L.bookingUrl} rel="noopener" data-click="log_in">Log in to book</a>.</p>
+</div>
+<style>
+.newclient{background:var(--sunSoft);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.nc-steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.newclient p a{color:var(--cta);font-weight:700}
+</style>

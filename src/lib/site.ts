@@ -56,6 +56,11 @@ export const mapsUrl = (l: Location) =>
   "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(`Obedience Unleashed ${addressLine(l)}`) +
   (l.placeId ? "&destination_place_id=" + encodeURIComponent(l.placeId) : "");
 export const locUrl = (l: Location) => `/locations/${l.slug}/`;
+// ProPet's "Create account" page for a location: first-time clients skip the login screen.
+export const signupUrl = (l: Location) => l.bookingUrl.replace(/\/+$/, "") + "/newAccount";
+// Locations whose pages lead first-time clients through sign-up step by step (owner, 2026-12-10: Cochrane
+// gets the clicks but loses new clients after them). Add a location key here to give it the same path.
+export const NEW_CLIENT_PATH = ["cochrane"];
 
 // Classes for Stave Falls clients run at Silverdale.
 export const classLocation = (key: string) => (key === "stavefalls" ? "silverdale" : key);

@@ -69,6 +69,7 @@ const ld = [org, ...schema];
   <main id="main"><slot /></main>
   <Footer />
   <BookSheet />
+  <script type="application/json" id="propetHosts" set:html={JSON.stringify(Object.fromEntries(LOCATIONS.map((l) => [new URL(l.bookingUrl).hostname, l.key])))} />
   <script>
     // Book / Log in (owner, 2026-12-06): every Book button opens the location chooser. On a location's own
     // page it goes straight to that location's booking page. Without the pop-up, the link's /locations/#book works.
@@ -88,8 +89,25 @@ const ld = [org, ...schema];
     });
     sheet?.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
     sheet?.querySelector("[data-book-close]")?.addEventListener("click", () => sheet.close());
-    document.querySelectorAll<HTMLAnchorElement>("a[data-book-loc]").forEach((a) => {
-      a.addEventListener("click", () => (window as any).dataLayer?.push({ event: "book_click", location: a.dataset.bookLoc }));
+    // Tracking for Google Tag Manager (owner, 2026-12-10): every booking-site click, phone tap and form says
+    // which facility it is for and whether it's a new client signing up or a client logging in.
+    // Events: propet_click {facility, click_type: sign_up | log_in | book}, phone_click {facility},
+    // first_day_request {facility}, lead_form_submit {facility, interest}.
+    const dl = () => ((window as any).dataLayer = (window as any).dataLayer || []);
+    const pageFacility = document.querySelector<HTMLElement>("[data-facility]")?.dataset.facility || "none";
+    const hostFacility: Record<string, string> = JSON.parse(document.getElementById("propetHosts")?.textContent || "{}");
+    document.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest?.("a") as HTMLAnchorElement | null;
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      if (a.hostname.endsWith("propetware.com")) {
+        const type = a.dataset.click || (a.pathname.startsWith("/newAccount") ? "sign_up" : "book");
+        dl().push({ event: "propet_click", facility: a.dataset.bookLoc || hostFacility[a.hostname] || pageFacility, click_type: type });
+      } else if (href.startsWith("tel:")) {
+        dl().push({ event: "phone_click", facility: pageFacility });
+      } else if (a.dataset.click === "first_day_request") {
+        dl().push({ event: "first_day_request", facility: pageFacility });
+      }
     });
 
     const btn = document.getElementById("menuBtn");
@@ -114,6 +132,7 @@ const ld = [org, ...schema];
         }
         const interest = Array.from(f.querySelectorAll<HTMLInputElement>('input[name="interest[]"]:checked')).map((c) => c.value).join(", ");
         const loc = (f.elements.namedItem("location") as HTMLSelectElement).value;
+        const locKey = (f.elements.namedItem("location") as HTMLSelectElement).selectedOptions[0]?.dataset.key || pageFacility;
         (f.elements.namedItem("subject") as HTMLInputElement).value =
           `Website enquiry: ${name}${interest ? " · " + interest : ""}${loc ? " · " + loc : ""}`;
         const btn = f.querySelector("button[type=submit]") as HTMLButtonElement;
@@ -124,7 +143,7 @@ const ld = [org, ...schema];
           const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
           if (!r.ok) throw new Error(String(r.status));
           f.innerHTML = `<div class="ok" role="status">Thanks, ${name.replace(/[<>&"]/g, "")}! Your message is on its way to our office. We reply within one business day.</div>`;
-          (window as any).dataLayer?.push({ event: "lead_form_submit", interest, location: loc });
+          dl().push({ event: "lead_form_submit", interest, facility: locKey });
         } catch {
           btn.disabled = false;
           btn.textContent = "Send to our office";
