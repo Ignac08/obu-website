@@ -1,28 +1,36 @@
 ---
-title: "Dog Boarding in Cochrane, AB"
-description: "Enjoy peace of mind while you're away. Our dog boarding program in Cochrane, AB provides a comfortable and fun stay for your dog."
+title: "Dog Boarding Cochrane, AB | Near NW Calgary"
+description: "Overnight dog boarding in Cochrane, AB: indoor play, comfortable suites, walks around town and photo updates while you're away. Multi-dog discounts. Easy drive from NW Calgary."
 h1: "Dog Boarding in Cochrane, AB"
-lead: "Conveniently located in Cochrane, about 30 minutes from Calgary."
+lead: "In the centre of Cochrane, about 30 minutes from Calgary."
 template: "care-location"
 service: "boarding"
 location: "cochrane"
 town: "Cochrane"
 ---
 
-## Dog boarding in downtown Cochrane
+## Peace of mind while you're away
 
-Are you going away for a few days or do you need a doggy daycare service?
+Our Cochrane facility opened in 2019 with a large indoor play area, comfortable suites for rest and an outdoor area for potty breaks. Boarding dogs get the same busy days as our daycare dogs, then a calm, quiet night.
 
-We offer a special dog boarding program that is tailored to your needs. Our facility was completed in May 2019 and features a large indoor play area, comfortable suites for the dogs for times of rest and an outdoor area for potty breaks. We are conveniently located in the centre of Cochrane so dogs can enjoy walks to the river and outings around town. Our building has a professional HVAC system and is cleaned daily.
+### What a boarding stay includes
 
-The dogs receive many outings per day, walks, supervised social time with other dogs in play, one-on-one time with our staff and bathroom breaks. A private 30-minute walk can be added to your package for $15. We ask that you provide your dog's food and treats.
+- Several outings a day, walks around Cochrane and down to the river
+- Supervised social time with other dogs, matched by size and temperament
+- One-on-one time with our staff and regular bathroom breaks
+- Photos and updates during the stay
+- A professional HVAC system and a building cleaned daily
 
-Our goal is to ensure the highest standard of client satisfaction and provide your dog with a true home away from home! Contact us to make a reservation today.
+Add a private 30-minute walk to any stay for $15. Two or three dogs from the same family get a lower price per dog (see the prices on this page). Please bring your dog's food and treats.
 
-> We love Obedience Unleashed! They always take amazing care of our dog during boarding, they send photos and updates during the pups stay and make sure to keep us well informed. Best doggy boarding in Cochrane!
->
-> — Cassidy T.
+### Nervous or reactive dog?
 
-> I phoned to inquire about boarding for my two dogs (German Shepherd and Australian Shepherd). Staff was super friendly on the phone and more than willing to take my dogs who have issues with reactivity. My dogs came home tired and happy! My Australian Shepherd in particular is quite skiddish around other dogs and some people, and the staff already had a plan for him to help him build confidence. I am so excited I found this wonderful local business. If you're looking for a boarding and daycare with highly knowledgeable staff who will give your dog the best care, look no further. Highly recommend Obedience Unleashed!
->
-> — Michelle
+Tell us about your dog when you book, so our staff can plan a stay that helps them settle in.
+
+### Booking tips
+
+- **Book holidays early.** Christmas, spring break and long weekends fill up first.
+- **Vaccines:** Rabies and DHPP are required. Bordetella (kennel cough) is optional, with a 3-week wait if your dog gets it.
+- **First stay?** A [daycare day](/dog-daycare-cochrane-ab/) before a longer trip helps your dog settle in.
+
+We welcome dogs from Cochrane, Calgary and the surrounding area. Coming from the city? See [dog boarding for Calgary](/dog-boarding-calgary/).

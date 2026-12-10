@@ -1,28 +1,44 @@
 ---
-title: "Dog Daycare in Maple Ridge / Mission (Stave Falls)"
-description: "Reliable dog daycare for Mission and Maple Ridge on 10 acres at Stave Falls. A safe, engaging place for your pup to play, socialize and relax. Daycare bus available."
+title: "Dog Daycare Maple Ridge & Mission | Stave Falls"
+description: "Dog daycare for Maple Ridge, Mission and Pitt Meadows at Stave Falls: 10 acres of forest trails and fields, play groups, photo updates and home pick-up on our daycare bus. $48 a day."
 h1: "Dog Daycare in Maple Ridge / Mission"
-lead: "On 10 acres at Stave Falls, on the Maple Ridge / Mission border."
+lead: "Ten acres of forest trails and open fields at Stave Falls, on the Maple Ridge / Mission border, with home pick-up from Pitt Meadows, Maple Ridge and Mission."
 template: "care-location"
 service: "daycare"
 location: "stavefalls"
 town: "Maple Ridge / Mission"
 ---
 
-## Comfortable PET Daycare Services
+## A full day out for your dog, close to home
 
-Are you going on a holiday for a few days and require dog boarding overnight or do you need a pet daycare service during the day?
+Our Stave Falls location sits on 10 acres on the Maple Ridge / Mission border. Daycare dogs spend the day in supervised play groups in our large outdoor runs, go for walks on the forest trails and through the fields, and get one-on-one time with our staff. They come home tired and happy.
 
-We offer a special Dog Daycare Mission BC program that is tailored to your needs. Our caring staff treats your dog like family and pups are so excited to return!
+Daycare is a good fit if your dog is home alone while you work, has more energy than your evenings can burn off, or needs regular, safe time with other dogs.
 
-### OUR DOG DAYCARE FACILITY
+### What a daycare day includes
 
-Some of the highlights include large outdoor run for pet socialization, along with 10 acres of forest trails and fields for walks. Our pet accommodations are heated and air conditioned and we send frequent photo updates/communication to owners. Please pack treats so we can reward your dog during the day. Our caring staff have over 20 years of dog handling experience, are Dog Handler Academy certified plus have their pet first aid course.  Contact us to check our facility and schedule a tour any day!
+- Supervised play groups, matched by size and play style
+- Walks on our forest trails and fields
+- One-on-one time, rest breaks and bathroom breaks
+- Heated and air-conditioned dog accommodations for quiet time
+- Photo updates through the day, so you can see how your dog is doing
+- Days of up to 12 hours: drop-off 7:45–10am, pick-up 4:30–7pm
 
-### FULLY LICENSED
+Please pack treats so we can reward your dog during the day.
 
-Our goal is to ensure the highest standard of client satisfaction and provide your dog with a true home away from home for the day!  We are a fully licensed and inspected commercial kennel, with permits to operate from the City of Mission Bylaw/Business Licensing Department and Fraser Valley Regional District Animal Control in Chilliwack. Contact us to make a reservation today!
+### No time for the drive? Ride the daycare bus
 
-Highly recommend. We had our 1 year old Springer Spaniel stay for over a week back in November. They were very welcoming even for a springer who can be a little reactive on leash and is not fixed, they welcomed him with open arms. The facility is super clean, lots of area for them to explore and keep occupied. It was our first time putting our dog in boarding but we came back so reassured and he looked happier than when we dropped him off. Booking system is great and you can put all details necessary. Price is excellent value and travelled all the way from Vancouver for him to stay there it’s that good. Looking forward to having him stay again in the 2024. Thank you to the staff and owners who were more than great ! Olly says thank you!
+Our daycare bus picks dogs up at home in the morning and brings them back in the afternoon, Monday to Friday (not including stat holidays), in **Pitt Meadows, Maple Ridge and Mission**. Add it when you book your daycare day. Bus prices are in the Daycare bus box above.
 
-Our fur kids just love coming here! We are relatively new to the Fraser valley and were a little worried about our oldest dog adjusting to a new daycare. We knew he loved his old one because he would happy cry and get excited when dropped off. He does this with obedience unleashed now too! They love going to daycare here and always come home completely played out from hanging with some other pups. Marie is always kind and prompt and the rest of her staff are just outstanding as well from what I’ve seen so far. The “pupdates” during their boarding/daycare is also a nice touch. Thanks for being a much loved haven for our dogs!
+### Trained, licensed and inspected
+
+Our staff are Dog Handler Academy certified and have their pet first aid course, and our team brings over 20 years of dog handling experience. We are a fully licensed and inspected commercial kennel, with permits from the City of Mission Bylaw/Business Licensing Department and Fraser Valley Regional District Animal Control.
+
+### Before your first day
+
+- **Vaccines:** Rabies and DHPP are required. Bordetella (kennel cough) is optional; if your dog gets it, there is a 3-week wait before they can attend.
+- **Puppies** are welcome from about 4 months, or once their full vaccine series is done.
+- **Tours** are welcome, but must be booked in advance. Our staff can't do drop-in tours at drop-off or pick-up.
+- **Book online** with your Stave Falls booking account. New clients can create an account on the booking page.
+
+Need an overnight stay instead? See [dog boarding at Stave Falls](/dog-boarding-mission/). Prefer a covered arena and water park? Our [Silverdale daycare](/dog-daycare-silverdale-mission/) also serves Maple Ridge and Mission.
