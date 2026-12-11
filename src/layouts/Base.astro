@@ -64,6 +64,21 @@ const ld = [org, ...schema];
     @font-face{font-family:"Figtree";font-style:normal;font-display:swap;font-weight:300 900;src:url(/fonts/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   </style>
   <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
+  {!NOINDEX && SITE.googleAnalytics && (
+    <script is:inline define:vars={{ id: SITE.googleAnalytics }}>
+      // Our own events (bookings, calls, leads by facility) go straight to Google Analytics 4. The page
+      // views still come from Tag Manager, so this sends no page_view. It uses its own data layer
+      // (obuLayer) so Tag Manager's copy of the same GA4 tag never sees these events and nothing is
+      // counted twice.
+      window.obuLayer = window.obuLayer || [];
+      window.obuGtag = function(){ obuLayer.push(arguments); };
+      obuGtag("js", new Date());
+      obuGtag("config", id, { send_page_view: false });
+      var g = document.createElement("script"); g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id=" + id + "&l=obuLayer";
+      document.head.appendChild(g);
+    </script>
+  )}
   {!NOINDEX && SITE.googleTagManager && (
     <script is:inline define:vars={{ id: SITE.googleTagManager }}>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',id);
@@ -101,6 +116,11 @@ const ld = [org, ...schema];
     // Events: propet_click {facility, click_type: sign_up | log_in | book}, phone_click {facility},
     // first_day_request {facility}, lead_form_submit {facility, interest}.
     const dl = () => ((window as any).dataLayer = (window as any).dataLayer || []);
+    // Each event goes to the Tag Manager data layer and straight to GA4 (see obuGtag in <head>).
+    const track = (event: string, params: Record<string, string>) => {
+      dl().push({ event, ...params });
+      (window as any).obuGtag?.("event", event, params);
+    };
     const pageFacility = document.querySelector<HTMLElement>("[data-facility]")?.dataset.facility || "none";
     const hostFacility: Record<string, string> = JSON.parse(document.getElementById("propetHosts")?.textContent || "{}");
     document.addEventListener("click", (e) => {
@@ -109,11 +129,11 @@ const ld = [org, ...schema];
       const href = a.getAttribute("href") || "";
       if (a.hostname.endsWith("propetware.com")) {
         const type = a.dataset.click || (a.pathname.startsWith("/newAccount") ? "sign_up" : "book");
-        dl().push({ event: "propet_click", facility: a.dataset.bookLoc || hostFacility[a.hostname] || pageFacility, click_type: type });
+        track("propet_click", { facility: a.dataset.bookLoc || hostFacility[a.hostname] || pageFacility, click_type: type });
       } else if (href.startsWith("tel:")) {
-        dl().push({ event: "phone_click", facility: pageFacility });
+        track("phone_click", { facility: pageFacility });
       } else if (a.dataset.click === "first_day_request") {
-        dl().push({ event: "first_day_request", facility: pageFacility });
+        track("first_day_request", { facility: pageFacility });
       }
     });
 
@@ -150,7 +170,7 @@ const ld = [org, ...schema];
           const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
           if (!r.ok) throw new Error(String(r.status));
           f.innerHTML = `<div class="ok" role="status">Thanks, ${name.replace(/[<>&"]/g, "")}! Your message is on its way to our office. We reply within one business day.</div>`;
-          dl().push({ event: "lead_form_submit", interest, facility: locKey });
+          track("lead_form_submit", { interest, facility: locKey });
           // Go on to the thank-you page: Google Analytics counts a view of /thank-you/ as a lead
           // (key event "generate_lead"), so every enquiry is measured.
           setTimeout(() => location.assign("/thank-you/"), 1200);

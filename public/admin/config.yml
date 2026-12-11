@@ -309,6 +309,7 @@ collections:
               - { name: photo, label: Photo, widget: image, required: false }
               - { name: bio, label: Bio, widget: text, required: false }
           - { name: googleTagManager, label: Google Tag Manager ID, widget: string, required: false }
+          - { name: googleAnalytics, label: Google Analytics 4 measurement ID (G-…), widget: string, required: false }
           - { name: googleSiteVerification, label: Google site verification code, widget: string, required: false }
 
   # ---------------- Reviews ----------------
