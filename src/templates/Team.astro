@@ -9,6 +9,7 @@ const leaders = SITE.leadership.filter((p) => (L.leadership ?? []).includes(p.na
 ---
 <PageHead crumbs={[["Locations", "/locations/"], [L.name, locUrl(L)], ["Team"]]} eyebrow={`${L.name} · ${L.area}`} title={entry.data.h1} lead={`Our team at ${L.name} is so excited to meet you and provide excellent training, boarding and daycare for your dog.`}>
   <div class="row"><a class="btn primary" href={L.bookingUrl} rel="noopener">Book at {L.name}</a><a class="btn ghost" href={locUrl(L)}>About this location</a></div>
+  <span hidden data-facility={L.key}></span>
 </PageHead>
 <section class="band"><div class="wrap stack" style="gap:28px">
   <h2>{L.name} team</h2>

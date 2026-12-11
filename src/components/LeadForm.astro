@@ -35,7 +35,7 @@ const page = Astro.url.pathname;
       <label>Dog's name &amp; age<input name="dog" placeholder="e.g. Milo, 2 years" /></label>
       <label>Email<input name="email" type="email" autocomplete="email" /></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
-      <label class="full">Closest location<select name="location"><option value="">Choose…</option>{LOCATIONS.map((l) => <option value={l.name} selected={loc === l.key}>{l.name}{l.key === "stavefalls" || l.key === "silverdale" ? " (Maple Ridge / Mission)" : ""}</option>)}</select></label>
+      <label class="full">Closest location<select name="location"><option value="">Choose…</option>{LOCATIONS.map((l) => <option value={l.name} data-key={l.key} selected={loc === l.key}>{l.name}{l.key === "stavefalls" || l.key === "silverdale" ? " (Maple Ridge / Mission)" : ""}</option>)}</select></label>
       <input type="hidden" name="topic" value={need} />
       <fieldset class="full interests"><legend>What are you interested in? (tick all that apply)</legend>
         {interests.map((n) => <label class="tick"><input type="checkbox" name="interest[]" value={n} checked={n === ticked} />{n}</label>)}
