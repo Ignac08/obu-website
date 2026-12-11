@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import BookSheet from "../components/BookSheet.astro";
 import { SITE, NOINDEX, LOCATIONS, addressLine } from "../lib/site";
 
-const { title, description, section = "", noindex = false, image = "/img/hero.jpg", schema = [], ogType = "website", fullTitle = false } = Astro.props;
+const { title, description, section = "", noindex = false, image = "/img/hero.jpg", schema = [], ogType = "website", fullTitle = false, preloadImage = "" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const pageTitle = fullTitle ? title : `${title} | Obedience Unleashed`;
 const ogImage = new URL(image, Astro.site).href;
@@ -53,9 +53,16 @@ const ld = [org, ...schema];
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" />
+  {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+  <link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <style is:inline>
+    /* Outfit + Figtree, self-hosted (SIL Open Font License) so text renders without waiting on Google Fonts. */
+    @font-face{font-family:"Outfit";font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/outfit-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:"Outfit";font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/outfit-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:"Figtree";font-style:normal;font-display:swap;font-weight:300 900;src:url(/fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:"Figtree";font-style:normal;font-display:swap;font-weight:300 900;src:url(/fonts/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  </style>
   <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
   {!NOINDEX && SITE.googleTagManager && (
     <script is:inline define:vars={{ id: SITE.googleTagManager }}>
@@ -69,6 +76,7 @@ const ld = [org, ...schema];
   <main id="main"><slot /></main>
   <Footer />
   <BookSheet />
+  <script type="application/json" id="propetHosts" set:html={JSON.stringify(Object.fromEntries(LOCATIONS.map((l) => [new URL(l.bookingUrl).hostname, l.key])))} />
   <script>
     // Book / Log in (owner, 2026-12-06): every Book button opens the location chooser. On a location's own
     // page it goes straight to that location's booking page. Without the pop-up, the link's /locations/#book works.
@@ -88,8 +96,25 @@ const ld = [org, ...schema];
     });
     sheet?.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
     sheet?.querySelector("[data-book-close]")?.addEventListener("click", () => sheet.close());
-    document.querySelectorAll<HTMLAnchorElement>("a[data-book-loc]").forEach((a) => {
-      a.addEventListener("click", () => (window as any).dataLayer?.push({ event: "book_click", location: a.dataset.bookLoc }));
+    // Tracking for Google Tag Manager (owner, 2026-12-10): every booking-site click, phone tap and form says
+    // which facility it is for and whether it's a new client signing up or a client logging in.
+    // Events: propet_click {facility, click_type: sign_up | log_in | book}, phone_click {facility},
+    // first_day_request {facility}, lead_form_submit {facility, interest}.
+    const dl = () => ((window as any).dataLayer = (window as any).dataLayer || []);
+    const pageFacility = document.querySelector<HTMLElement>("[data-facility]")?.dataset.facility || "none";
+    const hostFacility: Record<string, string> = JSON.parse(document.getElementById("propetHosts")?.textContent || "{}");
+    document.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest?.("a") as HTMLAnchorElement | null;
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      if (a.hostname.endsWith("propetware.com")) {
+        const type = a.dataset.click || (a.pathname.startsWith("/newAccount") ? "sign_up" : "book");
+        dl().push({ event: "propet_click", facility: a.dataset.bookLoc || hostFacility[a.hostname] || pageFacility, click_type: type });
+      } else if (href.startsWith("tel:")) {
+        dl().push({ event: "phone_click", facility: pageFacility });
+      } else if (a.dataset.click === "first_day_request") {
+        dl().push({ event: "first_day_request", facility: pageFacility });
+      }
     });
 
     const btn = document.getElementById("menuBtn");
@@ -114,6 +139,7 @@ const ld = [org, ...schema];
         }
         const interest = Array.from(f.querySelectorAll<HTMLInputElement>('input[name="interest[]"]:checked')).map((c) => c.value).join(", ");
         const loc = (f.elements.namedItem("location") as HTMLSelectElement).value;
+        const locKey = (f.elements.namedItem("location") as HTMLSelectElement).selectedOptions[0]?.dataset.key || pageFacility;
         (f.elements.namedItem("subject") as HTMLInputElement).value =
           `Website enquiry: ${name}${interest ? " · " + interest : ""}${loc ? " · " + loc : ""}`;
         const btn = f.querySelector("button[type=submit]") as HTMLButtonElement;
@@ -124,7 +150,7 @@ const ld = [org, ...schema];
           const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
           if (!r.ok) throw new Error(String(r.status));
           f.innerHTML = `<div class="ok" role="status">Thanks, ${name.replace(/[<>&"]/g, "")}! Your message is on its way to our office. We reply within one business day.</div>`;
-          (window as any).dataLayer?.push({ event: "lead_form_submit", interest, location: loc });
+          dl().push({ event: "lead_form_submit", interest, facility: locKey });
           // Go on to the thank-you page: Google Analytics counts a view of /thank-you/ as a lead
           // (key event "generate_lead"), so every enquiry is measured.
           setTimeout(() => location.assign("/thank-you/"), 1200);
