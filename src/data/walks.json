@@ -1,9 +1,11 @@
 {
   "groups": [
-    {"key": "mission", "title": "Mission | Maple Ridge", "time": "9am", "walks": [
-      {"date": "2026-10-31", "place": "Hayward Lake, 31284 Dewdney Trunk Rd, Mission (main rec parking lot)"},
-      {"date": "2026-12-13", "place": "Albion Fairgrounds, 23448 105 Ave, Maple Ridge (field by Planet Ice)"},
-      {"date": "2026-12-20", "place": "Cliff Park, 25086 116 Ave, Maple Ridge"}
+    {"key": "mission", "title": "Mission | Maple Ridge", "time": "Saturdays, 9am", "walks": [
+      {"date": "2026-12-19", "place": "Hayward Lake, 31284 Dewdney Trunk Rd, Mission, BC V4S 1C4"},
+      {"date": "2027-01-30", "place": "Albion Fairgrounds, 23448 105 Ave, Maple Ridge"},
+      {"date": "2027-02-06", "place": "Osprey Village, 10931 Barnston View Rd, Pitt Meadows"},
+      {"date": "2027-03-13", "place": "Rolley Lake, Bell St, Mission"},
+      {"date": "2027-03-20", "place": "Cliff Park, 25086 116 Ave, Maple Ridge"}
     ]},
     {"key": "chilliwack", "title": "Chilliwack | Abbotsford", "time": "Sundays, 9am", "walks": [
       {"date": "2026-11-01", "place": "45450 Petawawa Rd, Chilliwack"},
