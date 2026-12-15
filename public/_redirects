@@ -22,6 +22,14 @@ http://www.obuk9.com/*  https://obedienceunleashed.com/:splat  301!
 /cochrane  /locations/cochrane/  301
 /cochrane/  /locations/cochrane/  301
 /blog/page/*  /blog/  301
+# More old WordPress / WooCommerce addresses Google may still try (Search Console 404s, Dec 2026).
+/home/  /  301
+/index.php  /  301
+/page/*  /blog/  301
+/shop/*  https://www.obedienceunleashedportal.com/courses  301
+/product/*  https://www.obedienceunleashedportal.com/courses  301
+/product-category/*  https://www.obedienceunleashedportal.com/courses  301
+/my-account/*  https://www.obedienceunleashedportal.com/courses  301
 /category/*  /blog/  301
 /author/*  /blog/  301
 /tag/*  /blog/  301
