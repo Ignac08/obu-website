@@ -22,7 +22,7 @@ Daycare is a good fit if your dog is home alone while you work, has more energy 
 - One-on-one time, rest breaks and bathroom breaks
 - Heated and air-conditioned dog accommodations for quiet time
 - Photo updates through the day, so you can see how your dog is doing
-- Days of up to 12 hours: drop-off 7:45–10am, pick-up 4:30–7pm
+- Days of up to 10 hours: drop-off 7:45–10am, pick-up 4:30–7pm
 
 Please pack treats so we can reward your dog during the day.
 

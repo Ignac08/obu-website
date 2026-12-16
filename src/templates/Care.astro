@@ -68,7 +68,7 @@ const newPath = !!L && NEW_CLIENT_PATH.includes(L.key);
 ) : (
   <>
     <section class="band"><div class="wrap stack" style="gap:24px"><h2>{label} prices</h2><CareTable type={d.service} />
-      <p class="muted" style="font-size:14px">{daycare ? "Per day, plus tax. Up to 12 hours at Stave Falls and Silverdale, 10 hours elsewhere. Multi-date bookings are paid on the first date; a cancelled date becomes a credit." : `Per night, plus tax. Payment on the first day. ${SITE.holidayPremium} Bring your dog's food, treats and favourite toys.`}</p>
+      <p class="muted" style="font-size:14px">{daycare ? "Per day, plus tax. All of our locations offer daycare for 10 hours maximum. Multi-date bookings are paid on the first date; a cancelled date becomes a credit." : `Per night, plus tax. Payment on the first day. ${SITE.holidayPremium} Bring your dog's food, treats and favourite toys.`}</p>
       <div class="row">{LOCATIONS.map((l) => <a class="chip" href={daycare ? l.daycarePage : l.boardingPage} style="text-decoration:none">{label} in {l.name}</a>)}</div>
     </div></section>
     {daycare && (
