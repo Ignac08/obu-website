@@ -64,24 +64,30 @@ const ld = [org, ...schema];
     @font-face{font-family:"Figtree";font-style:normal;font-display:swap;font-weight:300 900;src:url(/fonts/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   </style>
   <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
-  {!NOINDEX && SITE.googleAnalytics && (
-    <script is:inline define:vars={{ id: SITE.googleAnalytics }}>
-      // Our own events (bookings, calls, leads by facility) go straight to Google Analytics 4. The page
-      // views still come from Tag Manager, so this sends no page_view. It uses its own data layer
-      // (obuLayer) so Tag Manager's copy of the same GA4 tag never sees these events and nothing is
-      // counted twice.
+  {!NOINDEX && (SITE.googleAnalytics || SITE.googleTagManager) && (
+    <script is:inline define:vars={{ ga: SITE.googleAnalytics, gtm: SITE.googleTagManager }}>
+      // Google Analytics 4 is loaded here, by our own gtag.js, and it sends the page views and our own
+      // events (bookings, calls, leads by facility). Tag Manager loads only after gtag.js is running.
+      // The Google tag starts once per GA4 ID on a page, so the one inside Tag Manager then stays off
+      // and nothing is counted twice. Before Dec 15, 2026 the two raced: whichever loaded first won, and
+      // from Dec 11 page views went missing because this copy (with page views off) usually won.
       window.obuLayer = window.obuLayer || [];
       window.obuGtag = function(){ obuLayer.push(arguments); };
-      obuGtag("js", new Date());
-      obuGtag("config", id, { send_page_view: false });
-      var g = document.createElement("script"); g.async = true;
-      g.src = "https://www.googletagmanager.com/gtag/js?id=" + id + "&l=obuLayer";
-      document.head.appendChild(g);
-    </script>
-  )}
-  {!NOINDEX && SITE.googleTagManager && (
-    <script is:inline define:vars={{ id: SITE.googleTagManager }}>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',id);
+      function loadGtm() {
+        if (!gtm) return;
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);
+      }
+      if (ga) {
+        obuGtag("js", new Date());
+        obuGtag("config", ga);
+        var g = document.createElement("script"); g.async = true;
+        g.src = "https://www.googletagmanager.com/gtag/js?id=" + ga + "&l=obuLayer";
+        // gtag.js runs its queue as it loads, so the GA4 tag is up before Tag Manager starts.
+        g.onload = g.onerror = loadGtm;
+        document.head.appendChild(g);
+      } else {
+        loadGtm();
+      }
     </script>
   )}
 </head>
@@ -116,7 +122,8 @@ const ld = [org, ...schema];
     // Events: propet_click {facility, click_type: sign_up | log_in | book}, phone_click {facility},
     // first_day_request {facility}, lead_form_submit {facility, interest}.
     const dl = () => ((window as any).dataLayer = (window as any).dataLayer || []);
-    // Each event goes to the Tag Manager data layer and straight to GA4 (see obuGtag in <head>).
+    // Each event goes to the Tag Manager data layer and straight to GA4 (see obuGtag in <head>, which
+    // also sends the page views).
     const track = (event: string, params: Record<string, string>) => {
       dl().push({ event, ...params });
       (window as any).obuGtag?.("event", event, params);
