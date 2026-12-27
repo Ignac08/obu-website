@@ -3,6 +3,9 @@ backend:
   name: github
   repo: Ignac08/obu-website
   branch: main
+  # The repo is public, so sign-in only needs access to public repos. Without this, GitHub sign-in
+  # grants the editor access to ALL of the account's repositories, private ones included.
+  auth_scope: public_repo
   commit_messages:
     create: "Add {{collection}} “{{slug}}” (site editor)"
     update: "Update {{collection}} “{{slug}}” (site editor)"
