@@ -65,15 +65,15 @@ const ld = [org, ...schema];
   </style>
   <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
   {!NOINDEX && SITE.googleAnalytics && (
-    <script is:inline define:vars={{ id: SITE.googleAnalytics }}>
-      // Our own events (bookings, calls, leads by facility) go straight to Google Analytics 4. The page
-      // views still come from Tag Manager, so this sends no page_view. It uses its own data layer
-      // (obuLayer) so Tag Manager's copy of the same GA4 tag never sees these events and nothing is
-      // counted twice.
+    <script is:inline define:vars={{ id: SITE.googleAnalytics, SITE_HAS_GTM: !!SITE.googleTagManager }}>
+      // Page views and our own events (bookings, calls, leads by facility) go straight to Google Analytics 4.
+      // Tag Manager was removed on 2026-12-27 (nobody at OBU controlled that container). If a Tag Manager ID
+      // is set again in the site settings, turn send_page_view back off so page views aren't counted twice.
+      // Its own data layer (obuLayer) keeps these events out of any Tag Manager container.
       window.obuLayer = window.obuLayer || [];
       window.obuGtag = function(){ obuLayer.push(arguments); };
       obuGtag("js", new Date());
-      obuGtag("config", id, { send_page_view: false });
+      obuGtag("config", id, { send_page_view: !SITE_HAS_GTM });
       var g = document.createElement("script"); g.async = true;
       g.src = "https://www.googletagmanager.com/gtag/js?id=" + id + "&l=obuLayer";
       document.head.appendChild(g);
