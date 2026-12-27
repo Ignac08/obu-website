@@ -12,6 +12,18 @@
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+    # The site editor must never be shown inside another website's frame (click-jacking).
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+    Cache-Control = "no-cache"
+
+# Basic browser protections for every page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 [[headers]]
   for = "/img/*"
