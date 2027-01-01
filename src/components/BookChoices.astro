@@ -1,7 +1,7 @@
 ---
 // The five locations' booking pages, where clients book or log in (owner, 2026-12-06: clients couldn't find
-// how to log in; each location has its own booking account). Used in the Book / Log in pop-up and on Locations.
-import { LOCATIONS, SITE, PHONE_HREF } from "../lib/site";
+// how to log in; accountNote says which account each location uses). Used in the Book / Log in pop-up and on Locations.
+import { LOCATIONS, SITE, PHONE_HREF, accountNote } from "../lib/site";
 ---
 <ul class="book-choices" role="list">
   {LOCATIONS.map((l) => (
@@ -14,4 +14,4 @@ import { LOCATIONS, SITE, PHONE_HREF } from "../lib/site";
     </li>
   ))}
 </ul>
-<p class="muted book-note">Each location has its own booking account: log in at the one your dog goes to. Not sure? Call <a href={PHONE_HREF}>{SITE.phone}</a>.</p>
+<p class="muted book-note">{accountNote()} Not sure? Call <a href={PHONE_HREF}>{SITE.phone}</a>.</p>

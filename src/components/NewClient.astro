@@ -1,6 +1,6 @@
 ---
 // Step-by-step start for first-time clients at one location (see NEW_CLIENT_PATH in site.ts).
-import { SITE, PHONE_HREF, signupUrl, type Location } from "../lib/site";
+import { SITE, PHONE_HREF, signupUrl, bookUrl, type Location } from "../lib/site";
 const { L, need = "" } = Astro.props as { L: Location; need?: string };
 ---
 <div class="newclient" id="new">
@@ -15,7 +15,7 @@ const { L, need = "" } = Astro.props as { L: Location; need?: string };
     <a class="btn primary" href={signupUrl(L)} rel="noopener" data-click="sign_up">Create my account</a>
     <a class="btn ghost" href="#lead" data-click="first_day_request">Request a call back</a>
   </div>
-  <p class="muted" style="font-size:14px">Prefer the phone? Call <a href={PHONE_HREF}>{SITE.phone}</a>, {SITE.phoneHours}. Already a client? <a href={L.bookingUrl} rel="noopener" data-click="log_in">Log in to book</a>.</p>
+  <p class="muted" style="font-size:14px">Prefer the phone? Call <a href={PHONE_HREF}>{SITE.phone}</a>, {SITE.phoneHours}. Already a client? <a href={bookUrl(L, need === "Boarding" ? "boarding" : need === "Daycare" ? "daycare" : undefined)} rel="noopener" data-click="log_in">Log in to book</a>.</p>
 </div>
 <style>
 .newclient{background:var(--sunSoft);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
