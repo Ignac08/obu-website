@@ -6,7 +6,7 @@ import servicesData from "../data/services.json";
 import reviewsData from "../data/reviews.json";
 import validatorsData from "../data/validators.json";
 import coursesData from "../data/courses.json";
-import { COURSES as LIVE_COURSES, bcToday, fetchPortalRows, scheduleRows, type ClassRow, type SchedScope, type SchedSite, type ShownRow } from "./live-classes";
+import { COURSES as LIVE_COURSES, PORTAL_ORIGIN, bcToday, fetchPortalRows, isPortalUrl, scheduleRows, type ClassRow, type SchedScope, type SchedSite, type ShownRow } from "./live-classes";
 
 export type Prices = { one: number; two: number; three: number };
 export type Member = { name: string; role: string; photo?: string; bio?: string };
@@ -56,8 +56,31 @@ export const mapsUrl = (l: Location) =>
   "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(`Obedience Unleashed ${addressLine(l)}`) +
   (l.placeId ? "&destination_place_id=" + encodeURIComponent(l.placeId) : "");
 export const locUrl = (l: Location) => `/locations/${l.slug}/`;
-// ProPet's "Create account" page for a location: first-time clients skip the login screen.
-export const signupUrl = (l: Location) => l.bookingUrl.replace(/\/+$/, "") + "/newAccount";
+// A location books in the OBU Portal once its booking link points there; the others use ProPet, where each
+// has its own booking account (owner, 2027-01-01: Stave Falls and Silverdale leave ProPet first).
+export const booksInPortal = (l: Location) => isPortalUrl(l.bookingUrl);
+const PORTAL_PAGES = { daycare: "/client/book/daycare", boarding: "/client/book/boarding", consult: "/client/appointment-booking", classes: "/client/classes" };
+/** Where a Book button goes: in the portal straight to the service, signing in first. */
+export const bookUrl = (l: Location, service?: keyof typeof PORTAL_PAGES) =>
+  service && booksInPortal(l) ? PORTAL_ORIGIN + PORTAL_PAGES[service] : l.bookingUrl;
+// The "Create account" page for a location: first-time clients skip the login screen.
+export const signupUrl = (l: Location) =>
+  booksInPortal(l)
+    ? `${PORTAL_ORIGIN}/welcome?register=1&redirect=${encodeURIComponent(new URL(l.bookingUrl).pathname)}`
+    : l.bookingUrl.replace(/\/+$/, "") + "/newAccount";
+const names = (ls: Location[]) => ls.map((l) => l.name).join(", ").replace(/, ([^,]*)$/, " and $1");
+/** Which account a client logs in with, for all locations together. */
+export const accountNote = () => {
+  const portal = LOCATIONS.filter(booksInPortal);
+  if (portal.length === 0) return "Each location has its own booking account: log in at the one your dog goes to.";
+  if (portal.length === LOCATIONS.length) return "One account in our client portal books every location.";
+  return `${names(portal)} book in our client portal${portal.length > 1 ? ", with one account for both" : ""}. Each other location has its own booking account.`;
+};
+/** The same for one location's page. */
+export const locAccountNote = (l: Location) =>
+  booksInPortal(l)
+    ? `${l.name} books in our client portal. Already a client, but new to the portal? Choose "Set up your account" on the sign-in page.`
+    : `${l.name} has its own booking account.`;
 // Locations whose pages lead first-time clients through sign-up step by step (owner, 2026-12-10: Cochrane and Stave Falls;
 // gets the clicks but loses new clients after them). Add a location key here to give it the same path.
 export const NEW_CLIENT_PATH = ["cochrane", "stavefalls"];

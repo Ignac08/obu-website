@@ -8,7 +8,7 @@ import LeadForm from "../components/LeadForm.astro";
 import QRCode from "qrcode";
 import Icon from "../components/Icon.astro";
 import NewClient from "../components/NewClient.astro";
-import { LOC, SITE, PHONE_HREF, money, classRows, upcomingWalks, fmtDate, addressLine, mapsUrl, reviewsFor, SERVICE_LOCAL_PAGE, SVC, locUrl, NEW_CLIENT_PATH, signupUrl } from "../lib/site";
+import { LOC, SITE, PHONE_HREF, money, classRows, upcomingWalks, fmtDate, addressLine, mapsUrl, reviewsFor, SERVICE_LOCAL_PAGE, SVC, locUrl, NEW_CLIENT_PATH, signupUrl, locAccountNote } from "../lib/site";
 const { entry } = Astro.props;
 const L = LOC[entry.data.location];
 const newPath = NEW_CLIENT_PATH.includes(L.key);
@@ -72,7 +72,7 @@ const links = [
     <div><p style="font-weight:700">{addressLine(L)}</p><a href={mapsUrl(L)} style="color:var(--cta);font-weight:600">Get directions</a></div>
     <div><div class="kv"><span>Drop-off</span><b>{L.dropOff}</b></div><div class="kv"><span>Pick-up</span><b>{L.pickUp}</b></div></div>
     <a href={PHONE_HREF} style="font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none">{SITE.phone}</a>
-    <p class="muted" style="font-size:14px">Phone support {SITE.phoneHours}. {L.name} has its own booking account.</p>
+    <p class="muted" style="font-size:14px">Phone support {SITE.phoneHours}. {locAccountNote(L)}</p>
   </aside>
 </div></section>
 <LeadForm title={`Questions about ${L.name}?`} sub="Ask about availability, a tour or the right program. We'll get right back to you." loc={L.key} />

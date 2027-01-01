@@ -39,6 +39,6 @@ Our staff are Dog Handler Academy certified and have their pet first aid course,
 - **Vaccines:** Rabies and DHPP are required. Bordetella (kennel cough) is optional; if your dog gets it, there is a 3-week wait before they can attend.
 - **Puppies** are welcome from about 4 months, or once their full vaccine series is done.
 - **Tours** are welcome, but must be booked in advance. Our staff can't do drop-in tours at drop-off or pick-up.
-- **Book online** with your Stave Falls booking account. New clients can create an account on the booking page.
+- **Book online** in our client portal. New clients can create an account there, and clients new to the portal can set up theirs on its sign-in page.
 
 Need an overnight stay instead? See [dog boarding at Stave Falls](/dog-boarding-mission/). Prefer a covered arena and water park? Our [Silverdale daycare](/dog-daycare-silverdale-mission/) also serves Maple Ridge and Mission.
